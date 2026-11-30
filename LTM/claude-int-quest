@@ -1,0 +1,97 @@
+Here are likely questions, grouped by JD area. I've put the ones you're most likely to be pushed on first in each section.
+
+**1. Observability: Dynatrace, Splunk, OpenTelemetry**
+1. Walk me through how you'd design an observability strategy for a new platform of 50 microservices on EKS.
+2. Explain the difference between monitoring and observability. What are the three pillars, and where do they fall short?
+3. How does Dynatrace OneAgent work? What's the role of ActiveGate?
+4. What is Davis AI, and how does it differ from threshold-based alerting? How does it do root cause analysis?
+5. What are Smartscape and PurePath, and how do you use them in an investigation?
+6. What are Dynatrace Workflows? Give an example of an automated remediation you'd build.
+7. How would you write an SPL query to find the top 10 error-producing services in the last hour?
+8. Splunk: what's the difference between `stats`, `eventstats` and `transaction`? When do you avoid `join`?
+9. How do you reduce Splunk or Dynatrace licensing cost without losing visibility? (log sampling, retention tiers, filtering at source)
+10. How does OpenTelemetry work (SDK, Collector, receivers, processors, exporters)? How would you send data to Dynatrace or Splunk?
+11. Auto-instrumentation vs manual instrumentation: trade-offs?
+12. How do you implement distributed tracing across services with different languages and propagate context correctly?
+13. How do you handle high-cardinality metrics?
+14. Have you used Dynatrace or Splunk in production? If not, how would you ramp up? (Have an honest, confident answer ready.)
+15. Compare Dynatrace, AppDynamics, New Relic and Honeycomb. When would you choose each?
+
+**2. SRE practices**
+16. How do you define SLIs and SLOs for a new service? Walk through a real example.
+17. What is an error budget? What happens when it's exhausted?
+18. How do you set alerts based on SLOs (burn-rate alerts, multi-window)?
+19. How do you reduce alert fatigue? What's your process for reviewing noisy alerts?
+20. Explain the golden signals and the RED and USE methods.
+21. How do you measure and reduce toil?
+22. How do you balance reliability work against feature delivery with product teams?
+23. SLI vs SLO vs SLA: how do they relate, and who owns each?
+24. How do you design an on-call rotation that is sustainable?
+
+**3. Incident, problem and DR management**
+25. Walk me through the worst Sev1 you've led. What was the timeline, root cause and follow-up?
+26. How do you run an incident bridge? What are the roles (incident commander, comms, scribe)?
+27. How do you run a blameless postmortem? How do you make sure actions actually get closed?
+28. Incident management vs problem management: how do they differ in practice?
+29. How do you do RCA? Do you use 5 Whys or fault trees? What are the limits?
+30. How do you define RTO and RPO? How do you test DR? What DR patterns would you use on AWS (pilot light, warm standby, multi-region)?
+31. How do you reduce MTTD and MTTR? Which have you improved, and by how much?
+32. How do you create and maintain runbooks so they stay useful?
+
+**4. Kubernetes platform engineering**
+33. A pod is in CrashLoopBackOff. Walk me through your investigation.
+34. What causes OOMKilled, and how do you tune requests and limits?
+35. Pods are Pending. What do you check?
+36. Users get intermittent 502/504 errors through the ingress. How do you troubleshoot?
+37. How do you monitor cluster health, node pressure and capacity planning on EKS?
+38. How do you onboard a new cluster or namespace (RBAC, quotas, network policies, monitoring config) in an automated way?
+39. How do HPA, VPA and Cluster Autoscaler or Karpenter work? How do you validate scaling?
+40. Explain a rolling update, canary and blue-green. How do you validate a deployment automatically?
+41. How do you upgrade an EKS cluster with minimal downtime?
+42. How do you secure a cluster (RBAC, Pod Security, secrets management, image scanning)?
+43. How does service discovery work in Kubernetes (CoreDNS, Services, kube-proxy)?
+44. Where does OpenShift differ from vanilla Kubernetes?
+
+**5. AWS**
+45. How do you monitor RDS and RDS Proxy? What problems does RDS Proxy solve, and what would you alert on?
+46. Lambda is timing out or being throttled. How do you diagnose it?
+47. ALB shows rising 5xx errors. Walk me through the investigation.
+48. How do you design CloudWatch metrics, logs, alarms and cross-account observability?
+49. How do you troubleshoot an IAM permission problem (policy evaluation, SCPs, permission boundaries, CloudTrail)?
+50. How do you design high availability for a multi-AZ application on AWS?
+51. How do you control cloud cost while maintaining reliability?
+
+**6. IaC and CI/CD**
+52. Terraform vs CloudFormation: when do you pick each? What are the trade-offs?
+53. How do you manage Terraform state, modules, environments and drift detection at scale?
+54. How do you deploy monitoring as code (dashboards, alerts, SLOs) through Terraform or pipelines?
+55. How do you integrate observability into CI/CD (release validation, automated rollback on SLO regression, deployment markers)?
+56. Jenkins vs GitHub Actions vs GitLab CI: how do you decide? How do you secure pipelines?
+57. What's your approach to GitOps (ArgoCD) and managing promotion across environments?
+
+**7. Automation and AIOps**
+58. Describe a self-healing or automated remediation system you built. What guardrails prevented it from causing harm?
+59. Give an example of a Python or shell script you wrote for operations. What problem did it solve?
+60. What is AIOps? What's real value versus hype? How does event correlation reduce noise?
+61. How would you design event-driven remediation (alert → workflow → action → verification → audit)?
+62. How do you decide what should be automated versus left to a human?
+
+**8. Leadership and behavioral**
+63. How do you provide technical leadership to a team of SREs and DevOps engineers?
+64. Tell me about a time you disagreed with a development team about reliability. How did you resolve it?
+65. How do you influence teams that don't report to you?
+66. How do you handle underperformance or burnout in your team?
+67. Tell me about a major change or migration you led, and what went wrong.
+68. How do you communicate during an outage to executives versus engineers?
+69. Why are you looking to move, and why this role? (Prepare a positive, forward-looking answer. The role is 5 days a week in the office, so be clear on your position.)
+70. Where do you see observability heading in the next 3 years?
+
+**Questions you can ask them**
+- What does the current observability tool landscape look like, and are Dynatrace and Splunk being consolidated?
+- What does the on-call and incident model look like today?
+- What are the biggest reliability pain points the new lead is expected to fix in the first 6 months?
+- How is the team structured, and who does this role report to?
+
+**How to use this list in 15 hours:** write 3–4 bullet points for each question in sections 1, 3, 4 and 7 first, because they carry the most weight for this JD. For anything about Dynatrace or Splunk that you haven't done in production, rehearse an answer that pairs the concept with the equivalent from your Honeycomb/OpenTelemetry experience.
+
+I can also write model answers for the top 15 or so, or run a mock interview where I ask the questions one at a time and give feedback on your answers. Just say which.
